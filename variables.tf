@@ -8,6 +8,10 @@ Required:
 Optional:
     - region
     - resource_properties
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
 EOT
 
   type = map(object({
@@ -16,6 +20,11 @@ EOT
     resource_arn        = string
     region              = optional(string)
     resource_properties = optional(string)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+    }))
   }))
 }
 
